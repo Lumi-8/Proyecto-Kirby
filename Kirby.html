@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirby - La Estrella Rosa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f0ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff9ec0, #ff6ba8);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
+            background-size: 80px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        nav {
+            background-color: #ff6ba8;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #ff6ba8;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ffd1e6;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "★";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .kirby-intro {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .kirby-intro img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .kirby-intro p {
+            flex: 2;
+            min-width: 300px;
+            font-size: 1.1rem;
+        }
+        
+        .kirby-intro p:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+        
+        .abilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .ability {
+            background-color: #fff5f9;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .ability:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(255,107,168,0.2);
+            border-color: #ff6ba8;
+        }
+        
+        .ability-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .absorption { background: linear-gradient(135deg, #ff6ba8, #ff9ec0); }
+        .copy { background: linear-gradient(135deg, #6ba8ff, #9ec0ff); }
+        .float { background: linear-gradient(135deg, #a8ff6b, #c0ff9e); }
+        .transform { background: linear-gradient(135deg, #ffb36b, #ffd19e); }
+        
+        .ability h3 {
+            color: #ff6ba8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .game-card {
+            background-color: #fff5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .game-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 3px solid #ff6ba8;
+        }
+        
+        .game-card h3 {
+            padding: 1rem;
+            text-align: center;
+            background-color: #ff6ba8;
+            color: white;
+            font-size: 0.9rem;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .character {
+            text-align: center;
+        }
+        
+        .character img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #ff6ba8;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .character h3 {
+            color: #ff6ba8;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #ff6ba8, #ff9ec0);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .kirby-intro {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .abilities, .games-grid, .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kirby</h1>
+        <p class="subtitle">La adorable estrella rosa de Dream Land</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#juegos">Juegos</a></li>
+            <li><a href="#amigos">Amigos</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="historia">
+            <h2>La Historia de Kirby</h2>
+            <div class="kirby-intro">
+                <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8680781b-3715-4c0b-8a54-8c851c18ff9f/dfy8n3h-8e3f7e2a-0b6c-4a0a-9d6f-3c6a2b5d9a0b.png/v1/fill/w_1024,h_1024,strp/kirby_png_by_sonicfan8215_dfy8n3h-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTAyNCIsInBhdGgiOiJcL2ZcLzg2ODA3ODFiLTM3MTUtNGMwYi04YTU0LThjODUxYzE4ZmY5ZlwvZGZ5OG4zaC04ZTNmN2UyYS0wYjZjLTRhMGEtOWQ2Zi0zYzZhMmI1ZDlhMGIucG5nIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.3Qd9j5T7jKkYVh5E8cY3J1xH5b4k6q8v9n2m7z1p4w" alt="Kirby">
+                <div>
+                    <p>Kirby es el protagonista de la serie de videojuegos del mismo nombre creada por Masahiro Sakurai y desarrollada por HAL Laboratory y Nintendo. Apareció por primera vez en 1992 en el juego Kirby's Dream Land para Game Boy.</p>
+                    <p>Este adorable personaje es un habitante de Dream Land en el planeta Pop Star. Aunque parece pequeño e inofensivo, Kirby posee habilidades extraordinarias, siendo la más notable su capacidad para absorber enemigos y copiar sus habilidades.</p>
+                    <p>Su misión principal es proteger Dream Land de diversas amenazas, especialmente del malvado Rey Dedede y de entidades cósmicas como Nightmare y Marx.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="habilidades">
+            <h2>Habilidades Especiales</h2>
+            <p>Kirby tiene varias habilidades únicas que lo hacen un héroe formidable:</p>
+            <div class="abilities">
+                <div class="ability">
+                    <div class="ability-icon absorption">↓</div>
+                    <h3>Absorción</h3>
+                    <p>Kirby puede inhalar enemigos y objetos para luego escupirlos como proyectiles.</p>
+                </div>
+                <div class="ability">
+                    <div class="ability-icon copy">C</div>
+                    <h3>Copiar Habilidades</h3>
+                    <p>Al absorber ciertos enemigos, Kirby puede copiar sus habilidades y transformarse.</p>
+                </div>
+                <div class="ability">
+                    <div class="ability-icon float">↑</div>
+                    <h3>Flotar</h3>
+                    <p>Kirby puede inflarse con aire y flotar por los aires, evitando obstáculos y enemigos.</p>
+                </div>
+                <div class="ability">
+                    <div class="ability-icon transform">T</div>
+                    <h3>Transformación</h3>
+                    <p>Con ciertos objetos, Kirby puede transformarse en vehículos y otras formas poderosas.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="juegos">
+            <h2>Juegos Destacados</h2>
+            <p>Kirby ha aparecido en numerosos videojuegos a lo largo de los años. Estos son algunos de los más populares:</p>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000012332/0572497cae0ed52c2e1e56c2c3b6c2618b1b2a5c7c3d6c0b2d9e0a8b6b6b6b6" alt="Kirby and the Forgotten Land">
+                    <h3>Kirby and the Forgotten Land</h3>
+                </div>
+                <div class="game-card">
+                    <img src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000000965/3317bd4dfa3668c567b7df7c8224ea9d3a211d8a0d355e084c90c8b6aeb4c0d9" alt="Kirby Star Allies">
+                    <h3>Kirby Star Allies</h3>
+                </div>
+                <div class="game-card">
+                    <img src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000013733/52218464c8e2d85a49724b1e38d82eadb1c4b60d1a6c0c82d9f9b3c8c6b6b6b6" alt="Kirby's Return to Dream Land Deluxe">
+                    <h3>Return to Dream Land Deluxe</h3>
+                </div>
+                <div class="game-card">
+                    <img src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000003208/52218464c8e2d85a49724b1e38d82eadb1c4b60d1a6c0c82d9f9b3c8c6b6b6b6" alt="Kirby Fighters 2">
+                    <h3>Kirby Fighters 2</h3>
+                </div>
+            </div>
+        </section>
+        
+        <section id="amigos">
+            <h2>Amigos y Aliados</h2>
+            <p>Kirby no está solo en sus aventuras. A lo largo de los juegos, ha hecho varios amigos que lo ayudan en su misión:</p>
+            <div class="character-grid">
+                <div class="character">
+                    <img src="https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_KirbyAndTheForgottenLand_image500w.jpg" alt="Rey Dedede">
+                    <h3>Rey Dedede</h3>
+                    <p>Aunque comenzó como rival, ahora es un aliado frecuente de Kirby.</p>
+                </div>
+                <div class="character">
+                    <img src="https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_KirbyAndTheForgottenLand_image500w.jpg" alt="Meta Knight">
+                    <h3>Meta Knight</h3>
+                    <p>Un misterioso guerrero que a veces ayuda y otras veces desafía a Kirby.</p>
+                </div>
+                <div class="character">
+                    <img src="https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_KirbyAndTheForgottenLand_image500w.jpg" alt="Waddle Dee">
+                    <h3>Waddle Dee</h3>
+                    <p>Los leales sirvientes del Rey Dedede que a menudo ayudan a Kirby.</p>
+                </div>
+                <div class="character">
+                    <img src="https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_KirbyAndTheForgottenLand_image500w.jpg" alt="Gooey">
+                    <h3>Gooey</h3>
+                    <p>Un amigo gelatinoso que Kirby conoció en Kirby's Dream Land 3.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Kirby &copy; Nintendo / HAL Laboratory</p>
+        <p>Página creada con fines educativos. Todas las imágenes son propiedad de sus respectivos dueños.</p>
+    </footer>
+</body>
+</html>
